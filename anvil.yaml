@@ -537,14 +537,45 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Photobooth: a free party photobooth in your browser, with face-tracked bunny ears and Santa hats, strips,
-    GIFs, boomerangs and a live party wall.'
-  logo_img: asset:icon-512.png
-  title: Photobooth
+  description: "A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall."
+  logo_img: "asset:icon-512.png"
+  title: "Photobooth: a free party photobooth in your browser"
 name: Photobooth
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=7bd44ec2b9"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/photobooth.json and run seo.py, not here) -->
+    <link rel="canonical" href="https://photobooth.arvifun.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="free online photobooth, photo booth app for parties, wedding photo booth ideas, office party photo booth, photo booth with QR code for guests, live photo wall for events, bunny ears camera filter, santa hat photo filter, gif photo booth online, boomerang photo booth, photo strip maker, virtual photo booth for christmas party">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Photobooth">
+    <meta property="og:title" content="Photobooth: a free party photobooth in your browser">
+    <meta property="og:description" content="A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall.">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:url" content="https://photobooth.arvifun.com/">
+    <meta property="og:image" content="https://photobooth.arvifun.com/_/theme/og-image.png">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Photobooth: Bunny ears that follow your face. No app, no props box, no hire fee.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Photobooth: a free party photobooth in your browser">
+    <meta name="twitter:description" content="A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall.">
+    <meta name="twitter:image" content="https://photobooth.arvifun.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="Photobooth for AI assistants" href="https://photobooth.arvifun.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://photobooth.arvifun.com/#app", "name": "Photobooth", "url": "https://photobooth.arvifun.com/", "description": "A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall.", "image": "https://photobooth.arvifun.com/_/theme/og-image.png", "serviceType": "Bunny ears that follow your face. No app, no props box, no hire fee.", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://photobooth.arvifun.com/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "People throwing parties, weddings, birthdays and office events, and their guests, who want a fun photobooth without hiring one"}}, {"@type": "WebSite", "@id": "https://photobooth.arvifun.com/#site", "url": "https://photobooth.arvifun.com/", "name": "Photobooth", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <noscript><div class="seo-noscript">
+    <h1>Photobooth: a free party photobooth in your browser</h1>
+    <p>A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall.</p>
+    <p>Photobooth turns any phone, laptop or tablet into a party photobooth. Open it in the browser, pick a shot type and an effect, and press one big button. Bunny ears, Santa hats, crowns and reindeer antlers follow your face, masks copy your blinks and smiles, and you can swap the room for the moon or a beach without a green screen.</p>
+    <p>There are nine ways to shoot: a photo, a four-pose strip, a boomerang, a GIF flipbook, Clone me, a time warp, a ghost trail, stop-motion and a five-second clip with a drumroll or applause. Every shot stays on your own device unless you share it.</p>
+    <p>For events, a host starts a party and gets a QR code. Guests scan it with their own phones, take their shots and post them to one live wall shown on a TV. Hosts can approve photos before they appear, which keeps it safe for weddings and work events, and download every photo in one zip afterwards.</p>
+    <p>Who it's for: People throwing parties, weddings, birthdays and office events, and their guests, who want a fun photobooth without hiring one</p>
+    <h2>What it does</h2><ul><li>Nine shot types: photo, strip, boomerang, GIF, Clone me, time warp, ghost trail, stop-motion, mini clip</li><li>About 70 effects: face-tracked hats and ears, masks that copy your face, funhouse mirrors, art styles, new backgrounds and magazine-cover frames</li><li>Smile to snap, a countdown timer, Surprise me and challenge cards</li><li>Party walls: a QR code for guests, a live wall for the TV, approve first, download all</li><li>Guests need no account and no app</li><li>Photos stay on your device unless you share or post them</li></ul>
+    <h2>Questions</h2><h3>Is Photobooth free?</h3><p>Yes. The booth, the effects and party walls are free, with no watermarks and no ads.</p><h3>Do guests need to install an app?</h3><p>No. They scan the party&#x27;s QR code and the booth opens in their phone&#x27;s browser. Only the host needs a free account.</p><h3>Where do my photos go?</h3><p>Into My photos on the device that took them. Nothing is uploaded unless you share a photo, post it to a party wall or ask for a phone link.</p><h3>Does the face tracking send my face anywhere?</h3><p>No. The face tracker runs inside your browser. The camera picture never leaves your device for it.</p><h3>Is it suitable for weddings and work events?</h3><p>Yes. The effects and speech bubbles are kept polite, and hosts can approve every photo before it reaches the big screen.</p>
+    <p><a href="https://photobooth.arvifun.com/about">About Photobooth</a> &middot; <a href="https://photobooth.arvifun.com/llms.txt">Photobooth for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Photobooth needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
