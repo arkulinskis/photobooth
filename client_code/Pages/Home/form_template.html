@@ -1,0 +1,29 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui page hm">
+      <header class="page-head">
+        <div>
+          <anvil-component type="Label" name="title_label" prop:text="Your parties" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub_label" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <anvil-component type="Button" name="new_button" prop:text="Start a party" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+      </header>
+      <anvil-component type="RepeatingPanel" name="parties" prop:item_template="Photobooth.Items.PartyCard" prop:role='["pc-grid"]'></anvil-component>
+      <div class="empty-state" anvil:name="empty_box">
+        <img src="_/theme/party-cover.svg" alt="" width="220" height="150">
+        <h2>Your first party starts here</h2>
+        <p>Make a party, put the QR code on a table card, and every guest's phone becomes a booth. Their photos land on one live wall you can show on a TV or projector.</p>
+        <anvil-component type="Button" name="empty_new" prop:text="Start a party" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+      </div>
+      <section class="hm-how" aria-labelledby="hm-how-h">
+        <h2 id="hm-how-h">How a party works</h2>
+        <ol class="hm-steps">
+          <li><strong>Start a party.</strong> Pick a frame (wedding, office, birthday, holiday) and decide if you approve photos first.</li>
+          <li><strong>Put the code out.</strong> Print the QR code or show it on the wall. Guests need no account and no app.</li>
+          <li><strong>Open the live wall</strong> on a laptop plugged into a TV. New photos drop in as they arrive.</li>
+          <li><strong>Afterwards,</strong> download every photo in one zip. Parties tidy themselves away after 90 days.</li>
+        </ol>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,79 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="bt-host">
+      <section class="bt" aria-label="Photobooth">
+        <div class="bt-top">
+          <a class="bt-close" anvil:name="close_link" href="#landing" aria-label="Leave the booth"><i class="ic ic-x"></i></a>
+          <anvil-component type="Label" name="party_pill" prop:role='["bt-pill"]' prop:visible="false"></anvil-component>
+          <h1 class="ui-sr">Photobooth</h1>
+          <div class="bt-tools" role="toolbar" aria-label="Booth settings">
+            <anvil-component type="Button" name="timer_button" prop:text="3s" prop:tooltip="Countdown length" prop:role='["bt-tool", "ic-clock"]'></anvil-component>
+            <anvil-component type="Button" name="sound_button" prop:text="Sound" prop:tooltip="Sounds on or off" prop:role='["bt-tool", "bt-tool-icon", "ic-volume"]'></anvil-component>
+            <anvil-component type="Button" name="smile_button" prop:text="Smile to snap" prop:tooltip="Everyone smiles: the countdown starts by itself" prop:role='["bt-tool", "bt-tool-icon", "ic-smile"]'></anvil-component>
+            <anvil-component type="Button" name="flip_button" prop:text="Flip camera" prop:tooltip="Switch between front and back camera" prop:role='["bt-tool", "bt-tool-icon", "ic-flip"]'></anvil-component>
+            <anvil-component type="Button" name="card_button" prop:text="Challenge" prop:tooltip="A pose challenge for the group" prop:role='["bt-tool", "bt-tool-icon", "ic-cards"]'></anvil-component>
+            <anvil-component type="Button" name="dice_button" prop:text="Surprise me" prop:tooltip="A random format and effect" prop:role='["bt-tool", "bt-tool-icon", "ic-dice"]'></anvil-component>
+          </div>
+        </div>
+
+        <div class="bt-main">
+          <anvil-component type="Photobooth.Components.Stage" name="stage"></anvil-component>
+          <anvil-component type="Label" name="status_label" prop:role='["bt-status"]' prop:visible="false"></anvil-component>
+          <div class="bt-card" anvil:name="card_box">
+            <anvil-component type="Label" name="card_text" prop:role='["bt-card-text"]'></anvil-component>
+            <div class="ui-row">
+              <anvil-component type="Button" name="card_next" prop:text="Another one" prop:role='["btn", "btn-sm", "ic-refresh"]'></anvil-component>
+              <anvil-component type="Button" name="card_close" prop:text="Close" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            </div>
+          </div>
+          <div class="bt-nocam" anvil:name="nocam_box">
+            <i class="ic ic-camera"></i>
+            <anvil-component type="Label" name="nocam_title" prop:text="Let's turn the camera on" prop:role='["bt-nocam-title"]'></anvil-component>
+            <anvil-component type="Label" name="nocam_text" prop:text="Your browser will ask first. The camera picture stays on this device." prop:role='["bt-nocam-text"]'></anvil-component>
+            <div class="ui-row">
+              <anvil-component type="Button" name="camera_button" prop:text="Turn the camera on" prop:role='["btn", "btn-primary", "ic-camera"]'></anvil-component>
+              <anvil-component type="Button" name="photo_button" prop:text="Use a photo instead" prop:role='["btn", "ic-image"]'></anvil-component>
+            </div>
+            <input type="file" accept="image/*" class="ui-sr" tabindex="-1" aria-hidden="true" anvil:name="file_input" anvil:on-dom:change="self.file_change">
+          </div>
+        </div>
+
+        <div class="bt-tray" anvil:name="tray" id="bt-tray">
+          <anvil-component type="RepeatingPanel" name="cat_panel" prop:item_template="Photobooth.Items.Chip" prop:role='["pb-chips", "bt-cats"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="effect_panel" prop:item_template="Photobooth.Items.Chip" prop:role='["pb-chips", "bt-effects"]'></anvil-component>
+        </div>
+
+        <div class="bt-bottom">
+          <anvil-component type="RepeatingPanel" name="format_panel" prop:item_template="Photobooth.Items.Chip" prop:role='["pb-chips", "bt-formats"]'></anvil-component>
+          <div class="bt-controls">
+            <a class="bt-side" href="#gallery" anvil:name="album_link" aria-label="My photos"><i class="ic ic-image"></i><span>My photos</span></a>
+            <div class="bt-shoot">
+              <anvil-component type="Button" name="shoot_button" prop:text="Take photo" prop:role='["bt-shutter"]'></anvil-component>
+              <anvil-component type="Button" name="done_button" prop:text="Done" prop:role='["btn", "btn-sm", "bt-done"]' prop:visible="false"></anvil-component>
+              <anvil-component type="Button" name="sound_pick" prop:text="Sound: Ta-da" prop:role='["btn", "btn-sm", "bt-done", "ic-volume"]' prop:visible="false"></anvil-component>
+            </div>
+            <anvil-component type="Button" name="effects_button" prop:text="Effects" prop:role='["bt-side-btn", "ic-sparkle"]'></anvil-component>
+          </div>
+        </div>
+
+        <div class="bt-result" anvil:name="result_box" role="dialog" aria-label="Your shot">
+          <div class="bt-result-in">
+            <div class="bt-result-media">
+              <img alt="Your photo" anvil:name="result_img">
+              <video anvil:name="result_vid" autoplay loop playsinline controls></video>
+            </div>
+            <anvil-component type="Label" name="result_note" prop:role='["bt-result-note"]'></anvil-component>
+            <anvil-component type="Button" name="post_button" prop:text="Post to the party wall" prop:role='["btn", "btn-primary", "btn-lg", "btn-block", "ic-screen"]' prop:visible="false"></anvil-component>
+            <anvil-component type="Button" name="unpost_button" prop:text="Take it back" prop:role='["btn", "btn-sm", "btn-ghost"]' prop:visible="false"></anvil-component>
+            <div class="bt-result-actions">
+              <anvil-component type="Button" name="share_button" prop:text="Share" prop:role='["btn", "btn-lg", "ic-share"]'></anvil-component>
+              <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-lg", "ic-download"]'></anvil-component>
+              <anvil-component type="Button" name="again_button" prop:text="Again" prop:role='["btn", "btn-lg", "ic-refresh"]'></anvil-component>
+            </div>
+            <anvil-component type="Button" name="phone_button" prop:text="Get it on another phone" prop:role='["btn", "btn-sm", "btn-ghost", "ic-phone"]'></anvil-component>
+          </div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,26 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui page sh">
+      <div class="sh-card" anvil:name="card">
+        <anvil-component type="Label" name="title_label" prop:text="Here's your photo" prop:role='["page-title"]'></anvil-component>
+        <figure class="sh-polaroid">
+          <img alt="Your photo from the booth" anvil:name="pic">
+          <video anvil:name="vid" controls autoplay muted loop playsinline></video>
+          <figcaption><anvil-component type="Label" name="caption" prop:role='["sh-caption"]'></anvil-component></figcaption>
+        </figure>
+        <div class="ui-row sh-actions">
+          <anvil-component type="Button" name="share_button" prop:text="Share" prop:role='["btn", "btn-primary", "btn-lg", "ic-share"]'></anvil-component>
+          <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-lg", "ic-download"]'></anvil-component>
+        </div>
+        <anvil-component type="Label" name="expiry" prop:role='["fine-print"]'></anvil-component>
+        <p class="sh-more">Want your own? <a href="#booth">Open the booth</a>: it runs right in your browser.</p>
+      </div>
+      <div class="empty-state" anvil:name="gone_box">
+        <img src="_/theme/empty-album.svg" alt="" width="200" height="150">
+        <anvil-component type="Label" name="gone_text" prop:role='["card-title"]'></anvil-component>
+        <p>Photo links last 7 days. Ask whoever sent it to share it again.</p>
+        <a class="ui-btn primary" href="#booth"><i class="ic ic-camera"></i>Make your own</a>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

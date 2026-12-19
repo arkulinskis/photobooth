@@ -1,0 +1,18 @@
+<div class="ui phone-link">
+  <h2 class="dlg-h">Scan to get it on your phone</h2>
+  <div class="pl-grid">
+    <anvil-component type="Photobooth.Components.QrCode" name="qr" prop:label="QR code with the link to your photo"></anvil-component>
+    <div class="ui-stack">
+      <p>Point your phone's camera at the code. The photo opens there, ready to save or send.</p>
+      <anvil-component type="Label" name="expiry" prop:role='["fine-print"]'></anvil-component>
+      <a class="pl-link" anvil:dom-node="link" href="#landing" target="_blank" rel="noopener"></a>
+      <div class="ui-row">
+        <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+        <anvil-component type="Button" name="remove_button" prop:text="Delete the link now" prop:role='["btn", "btn-sm", "btn-ghost", "ic-trash"]'></anvil-component>
+      </div>
+    </div>
+  </div>
+  <div class="ui-row end">
+    <anvil-component type="Button" name="close_button" prop:text="Done" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

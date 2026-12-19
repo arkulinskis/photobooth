@@ -1,0 +1,37 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="wl-host">
+      <section class="wl" anvil:name="wall" aria-label="Live photo wall">
+        <div class="wl-stage">
+          <figure class="wl-polaroid" anvil:name="frame">
+            <div class="wl-media">
+              <img alt="" anvil:name="big_img">
+              <video anvil:name="big_vid" muted autoplay loop playsinline></video>
+            </div>
+            <figcaption><anvil-component type="Label" name="big_caption" prop:role='["wl-caption"]'></anvil-component></figcaption>
+          </figure>
+          <div class="wl-empty" anvil:name="empty_box">
+            <anvil-component type="Label" name="empty_title" prop:text="The wall is waiting for its first photo" prop:role='["wl-empty-title"]'></anvil-component>
+            <p>Scan the code with your phone, strike a pose and press Post to the party wall.</p>
+          </div>
+        </div>
+        <aside class="wl-side">
+          <anvil-component type="Label" name="party_label" prop:role='["wl-party"]'></anvil-component>
+          <anvil-component type="Photobooth.Components.QrCode" name="qr" prop:label="QR code: scan to open the party booth on your phone"></anvil-component>
+          <p class="wl-join">Scan to join the booth<br>or go to <strong anvil:dom-node="site"></strong> and enter</p>
+          <anvil-component type="Label" name="code_label" prop:role='["wl-code"]'></anvil-component>
+          <anvil-component type="Label" name="count_label" prop:role='["wl-count"]'></anvil-component>
+          <div class="wl-tools">
+            <anvil-component type="Button" name="full_button" prop:text="Full screen" prop:role='["btn", "btn-sm", "ic-expand"]'></anvil-component>
+            <anvil-component type="Button" name="pause_button" prop:text="Pause" prop:role='["btn", "btn-sm", "ic-pause"]'></anvil-component>
+          </div>
+        </aside>
+        <anvil-component type="RepeatingPanel" name="ribbon" prop:item_template="Photobooth.Items.WallThumb" prop:role='["wl-ribbon"]'></anvil-component>
+      </section>
+      <div class="wl-missing" anvil:name="missing_box">
+        <anvil-component type="Label" name="missing_text" prop:role='["page-title"]'></anvil-component>
+        <a class="ui-btn primary" href="#landing">Go to Photobooth</a>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,21 @@
+<div class="pc-host">
+  <article class="pc">
+    <a class="pc-cover" anvil:name="cover_link" href="#home" aria-hidden="true" tabindex="-1">
+      <img alt="" anvil:name="cover" loading="lazy">
+      <span class="pc-code" anvil:dom-node="code"></span>
+    </a>
+    <div class="pc-body">
+      <anvil-component type="Label" name="name" prop:role='["card-title", "pc-name"]' bind:text="self.item['name']"></anvil-component>
+      <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+      <div class="ui-row pc-badges">
+        <anvil-component type="Label" name="theme_badge" prop:role='["badge"]'></anvil-component>
+        <anvil-component type="Label" name="pending_badge" prop:role='["badge", "badge-warn"]'></anvil-component>
+        <anvil-component type="Label" name="closed_badge" prop:text="Closed" prop:role='["badge"]'></anvil-component>
+      </div>
+      <div class="ui-row pc-actions">
+        <a class="ui-btn primary sm" anvil:name="open_link" href="#home"><i class="ic ic-sliders"></i>Manage</a>
+        <a class="ui-btn sm" anvil:name="wall_link" href="#home" target="_blank" rel="noopener"><i class="ic ic-screen"></i>Live wall</a>
+      </div>
+    </div>
+  </article>
+</div>

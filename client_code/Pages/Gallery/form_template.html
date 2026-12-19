@@ -1,0 +1,27 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui page gal">
+      <header class="page-head">
+        <div>
+          <anvil-component type="Label" name="title_label" prop:text="My photos" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="count_label" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="zip_button" prop:text="Download all" prop:role='["btn", "ic-download"]'></anvil-component>
+          <a class="ui-btn primary" href="#booth"><i class="ic ic-camera"></i>Open the booth</a>
+        </div>
+      </header>
+      <p class="gal-note">These live only in this browser on this device. Nothing here is uploaded unless you share it or post it to a party wall.</p>
+      <anvil-component type="RepeatingPanel" name="grid" prop:item_template="Photobooth.Items.AlbumTile" prop:role='["gal-grid"]'></anvil-component>
+      <div class="empty-state" anvil:name="empty_box">
+        <img src="_/theme/empty-album.svg" alt="" width="200" height="150">
+        <h2>No photos yet</h2>
+        <p>Every shot you take in the booth lands here, on this device only.</p>
+        <a class="ui-btn primary" href="#booth"><i class="ic ic-camera"></i>Take the first one</a>
+      </div>
+      <div class="gal-foot" anvil:name="foot">
+        <anvil-component type="Button" name="clear_button" prop:text="Delete all from this device" prop:role='["btn", "btn-ghost", "btn-danger", "ic-trash"]'></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

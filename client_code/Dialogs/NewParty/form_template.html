@@ -1,0 +1,21 @@
+<div class="ui new-party">
+  <h2 class="dlg-h">Start a party</h2>
+  <div class="ui-stack">
+    <label class="ui-field"><span>Party name <em>(printed under every photo)</em></span>
+      <anvil-component type="TextBox" name="name_box" prop:placeholder="Maya &amp; Sam's wedding"></anvil-component>
+    </label>
+    <div class="ui-field">
+      <span id="np-theme-label">Photo frame</span>
+      <anvil-component type="RepeatingPanel" name="theme_panel" prop:item_template="Photobooth.Items.Chip" prop:role='["pb-chips", "np-themes"]'></anvil-component>
+    </div>
+    <label class="ui-check">
+      <anvil-component type="CheckBox" name="approve_box" prop:text="I'll approve photos before they reach the wall"></anvil-component>
+    </label>
+    <p class="ui-hint">Good for weddings and work events: nothing shows on the big screen until you tap Show.</p>
+    <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+    <div class="ui-row end">
+      <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="create_button" prop:text="Start the party" prop:role='["btn", "btn-primary", "ic-party"]'></anvil-component>
+    </div>
+  </div>
+</div>

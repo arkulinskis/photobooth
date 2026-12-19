@@ -1,0 +1,84 @@
+<anvil-form layout="Photobooth.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui page rm">
+      <a class="rm-back" href="#home"><i class="ic ic-back"></i>All parties</a>
+      <header class="page-head">
+        <div>
+          <anvil-component type="Label" name="title_label" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub_label" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <a class="ui-btn" anvil:name="booth_link" href="#booth"><i class="ic ic-camera"></i>Booth on this device</a>
+          <a class="ui-btn primary" anvil:name="wall_link" href="#booth" target="_blank" rel="noopener"><i class="ic ic-screen"></i>Open the live wall</a>
+        </div>
+      </header>
+
+      <div class="rm-top">
+        <section class="ui-card rm-invite" aria-labelledby="rm-invite-h">
+          <h2 id="rm-invite-h">Invite guests</h2>
+          <div class="rm-invite-grid">
+            <anvil-component type="Photobooth.Components.QrCode" name="qr" prop:label="QR code: scan to open this party's booth"></anvil-component>
+            <div class="ui-stack">
+              <p>Guests scan this with their phone camera. No app and no account: the booth opens with your party's frame.</p>
+              <anvil-component type="Label" name="code_label" prop:role='["rm-code"]'></anvil-component>
+              <a class="rm-link" anvil:dom-node="join_link" href="#booth" target="_blank" rel="noopener"></a>
+              <div class="ui-row">
+                <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+                <anvil-component type="Button" name="print_button" prop:text="Print a table card" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ui-card rm-settings" aria-labelledby="rm-set-h">
+          <h2 id="rm-set-h">Settings</h2>
+          <label class="ui-field"><span>Party name</span>
+            <anvil-component type="TextBox" name="name_box"></anvil-component>
+          </label>
+          <div class="ui-field">
+            <span id="rm-theme-label">Photo frame</span>
+            <anvil-component type="RepeatingPanel" name="theme_panel" prop:item_template="Photobooth.Items.Chip" prop:role='["pb-chips"]'></anvil-component>
+          </div>
+          <label class="ui-check"><anvil-component type="CheckBox" name="approve_box" prop:text="Approve photos before they reach the wall"></anvil-component></label>
+          <label class="ui-check"><anvil-component type="CheckBox" name="open_box" prop:text="The wall is open for new photos"></anvil-component></label>
+          <anvil-component type="Label" name="settings_msg" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+          <div class="ui-row end">
+            <anvil-component type="Button" name="save_button" prop:text="Save settings" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </div>
+        </section>
+      </div>
+
+      <section class="rm-photos" aria-labelledby="rm-photos-h">
+        <div class="rm-photos-head">
+          <h2 id="rm-photos-h">Photos</h2>
+          <div class="ui-seg" role="group" aria-label="Show">
+            <button type="button" anvil:name="f_all" data-f="all" anvil:on-dom:click="self.filter_click">All</button>
+            <button type="button" anvil:name="f_pending" data-f="pending" anvil:on-dom:click="self.filter_click">Waiting</button>
+            <button type="button" anvil:name="f_live" data-f="live" anvil:on-dom:click="self.filter_click">On the wall</button>
+            <button type="button" anvil:name="f_hidden" data-f="hidden" anvil:on-dom:click="self.filter_click">Hidden</button>
+          </div>
+          <span class="ui-spacer"></span>
+          <anvil-component type="Button" name="zip_button" prop:text="Download all" prop:role='["btn", "btn-sm", "ic-download"]'></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="grid" prop:item_template="Photobooth.Items.RoomShot" prop:role='["rs-grid"]'></anvil-component>
+        <div class="empty-state small" anvil:name="empty_box">
+          <anvil-component type="Label" name="empty_text" prop:role='["card-title"]'></anvil-component>
+          <p>Open the booth on this device or scan the code to take the first one.</p>
+        </div>
+      </section>
+
+      <section class="rm-danger" aria-labelledby="rm-danger-h">
+        <h2 id="rm-danger-h">Finish the party</h2>
+        <p>Deleting the party deletes every photo on its wall for good. Download them first if you want to keep them.</p>
+        <anvil-component type="Button" name="delete_button" prop:text="Delete the party and its photos" prop:role='["btn", "btn-danger", "ic-trash"]'></anvil-component>
+      </section>
+
+      <div class="rm-print" aria-hidden="true">
+        <p class="rm-print-name" anvil:dom-node="print_name"></p>
+        <p class="rm-print-ask">Strike a pose! Scan me to open the party photobooth.</p>
+        <div class="rm-print-qr" anvil:dom-node="print_qr"></div>
+        <p class="rm-print-code" anvil:dom-node="print_code"></p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

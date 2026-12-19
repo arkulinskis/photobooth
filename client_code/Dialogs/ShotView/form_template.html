@@ -1,0 +1,15 @@
+<div class="ui shot-view">
+  <h2 class="dlg-h"><anvil-component type="Label" name="title_label" prop:text="Your photo"></anvil-component></h2>
+  <div class="sv-media">
+    <img alt="" anvil:name="pic">
+    <video anvil:name="vid" controls loop playsinline></video>
+  </div>
+  <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+  <div class="ui-row sv-actions">
+    <anvil-component type="Button" name="share_button" prop:text="Share" prop:role='["btn", "btn-primary", "ic-share"]'></anvil-component>
+    <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "ic-download"]'></anvil-component>
+    <anvil-component type="Button" name="phone_button" prop:text="On my phone" prop:role='["btn", "ic-phone"]'></anvil-component>
+    <span class="ui-spacer"></span>
+    <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-danger", "ic-trash"]'></anvil-component>
+  </div>
+</div>

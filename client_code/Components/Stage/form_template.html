@@ -1,0 +1,23 @@
+---
+custom_component: true
+events:
+  - name: x_state
+    description: The booth's state changed (busy, countdown label, camera, face tracking)
+    parameters:
+      - name: data
+        description: a dict from the engine
+  - name: x_result
+    description: A shot is finished
+    parameters:
+      - name: data
+        description: a dict (id, kind, url ...)
+  - name: x_effect
+    description: A swipe changed the effect
+    parameters:
+      - name: effect
+        description: the effect id
+toolbox_item:
+  title: Booth stage
+  group: Photobooth
+---
+<div class="cmp-host"><div class="pb-host" anvil:dom-node="host"></div></div>

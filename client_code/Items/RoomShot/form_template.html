@@ -1,0 +1,17 @@
+<div class="rs-host">
+  <figure class="rs">
+    <div class="rs-media">
+      <img alt="" anvil:name="pic" loading="lazy">
+      <video anvil:name="vid" muted loop playsinline preload="metadata"></video>
+      <span class="rs-status" anvil:dom-node="status"></span>
+    </div>
+    <figcaption>
+      <anvil-component type="Label" name="meta" prop:role='["fine-print", "rs-meta"]'></anvil-component>
+      <div class="rs-actions">
+        <anvil-component type="Button" name="approve_button" prop:text="Show" prop:role='["btn", "btn-sm", "btn-primary", "ic-check"]'></anvil-component>
+        <anvil-component type="Button" name="hide_button" prop:text="Hide" prop:role='["btn", "btn-sm", "ic-eyeoff"]'></anvil-component>
+        <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-sm", "btn-icon", "btn-danger", "ic-trash"]'></anvil-component>
+      </div>
+    </figcaption>
+  </figure>
+</div>
