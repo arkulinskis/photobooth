@@ -645,7 +645,7 @@ html.pb-full, html.pb-full body { background: #121420 !important; }
 .bt-main .cmp-host, .bt-main .pb-host { width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden; }
 .bt-main > * { min-width: 0; }
 .pb-stage { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; border-radius: 20px; }
-.pb-view { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pb-view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }  /* pinned: a grid item ignores height:100%, so a wide stage cut the preview off */
 .pb-count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 600 min(34vw, 240px)/1 var(--font-display); color: #fff;
   text-shadow: 0 6px 0 #E8432F, 0 12px 40px rgba(0, 0, 0, .45); }
 .pb-count.go { animation: pb-count .9s var(--ease-out) both; }
