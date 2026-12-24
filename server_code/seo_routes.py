@@ -72,6 +72,93 @@ SEO = {
  ],
  "free": True,
  "site": "https://photobooth.arvifun.com",
+ "guides": [
+  {
+   "path": "/diy-photo-booth",
+   "title": "DIY photo booth for a party: setup, light and props",
+   "description": "Set up a photo booth at home with a laptop, tablet or phone: where to put it, how to light faces, backdrop and prop ideas, and how to share the photos.",
+   "intro": [
+    "You don't need to rent a photo booth. A laptop or tablet, a lamp and a plain wall do the job for a birthday, a wedding or an office party. Where you put it matters more than the camera."
+   ],
+   "sections": [
+    {
+     "h2": "Set it up in ten minutes",
+     "paras": [],
+     "table": {
+      "head": [
+       "Part",
+       "What works"
+      ],
+      "rows": [
+       [
+        "Place",
+        "Near the party, not in the walkway; close to the music, away from the food"
+       ],
+       [
+        "Background",
+        "A plain wall, a curtain or a sheet without creases"
+       ],
+       [
+        "Camera height",
+        "At eye level of a standing adult, tilted down slightly for children"
+       ],
+       [
+        "Distance",
+        "About 1.5 to 2 metres, so three or four people fit"
+       ],
+       [
+        "Power",
+        "Plugged in, with the cable taped down"
+       ],
+       [
+        "Sign",
+        "One line: \"Press the big button\""
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Light the faces",
+     "paras": [
+      "Put a lamp behind the camera, pointing at the people. Soften it with a white shade or bounce it off a wall. Turn off lamps behind the guests: they make faces dark. Test it after sunset, when the window no longer helps."
+     ]
+    },
+    {
+     "h2": "Backdrops and props",
+     "paras": [
+      "Fairy lights, paper fans or a gold curtain are cheap and photograph well. Put out a small box of hats, glasses and frames, and tidy it once an hour. Or skip the box and use effects drawn on the picture."
+     ]
+    },
+    {
+     "h2": "Get people to use it",
+     "paras": [
+      "The first photo is the hardest, so take one with the host early in the evening. Show the pictures on a TV and people will queue."
+     ]
+    },
+    {
+     "h2": "Use Photobooth",
+     "paras": [
+      "Photobooth runs in the browser on a phone, tablet or laptop. It has nine ways to shoot, from a four-pose strip to a boomerang, and about 70 effects such as hats that follow your face. For a party, the host shows a QR code, guests take photos on their own phones, and approved pictures appear on one live wall. The host can download everything as a zip. It is free, with no watermark."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is a tablet or a laptop better for a photo booth?",
+     "A tablet on a stand is easier for guests to use. A laptop is steadier and has a bigger screen. Use the one with the better front camera."
+    ],
+    [
+     "What should I tell guests about their photos?",
+     "Say where the pictures will be shown and who can download them, and ask parents before showing photos of children."
+    ]
+   ]
+  }
+ ],
+ "hub": [
+  "ArviFun",
+  "https://arvifun.com/",
+  "Games, creative studios and apps for doing things together with friends and family."
+ ],
  "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
@@ -157,6 +244,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -328,9 +417,22 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list() + _hub_link(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
+
+
+def _hub_link():
+    """Apps that belong to a hub (portfolio.json): one plain link back to it."""
+    h, e = SEO.get("hub"), html.escape
+    return '<p>%s is part of <a href="%s">%s</a>: %s</p>\n' % (e(SEO["name"]), e(h[1]), e(h[0]), e(h[2])) if h else ""
 
 
 def _guide_list(o, skip=None):
